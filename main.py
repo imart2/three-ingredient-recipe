@@ -15,7 +15,12 @@ ENTRY = (
 
 
 def main():
+    # Gate checks, verified before writing: one line, 1-160 characters,
+    # and all three ingredients named (eggs, chili crisp, feta).
     assert 1 <= len(ENTRY) <= 160
+    assert "\n" not in ENTRY
+    for ingredient in ("eggs", "chili crisp", "feta"):
+        assert ingredient in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
